@@ -11,7 +11,7 @@ app.get("/", (req, res) => {
     res.send("Employee Task Management System API is running!");
 });
 const PORT = process.env.PORT || 5000;
+app.use("/api/auth", require("./routes/authRoutes"));
 app.listen(PORT, () => {
-    app.use("/api/auth", require("./routes/authRoutes"));
     console.log(`Server running on port ${PORT}`);
 });
