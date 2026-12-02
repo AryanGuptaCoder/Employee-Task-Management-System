@@ -7,6 +7,7 @@ function AdminDashboard() {
     const navigate = useNavigate();
 
     const [tasks, setTasks] = useState([]);
+    const [employees, setEmployees] = useState([]);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
 
@@ -28,6 +29,29 @@ function AdminDashboard() {
             setError(err.response?.data?.message || "Unable to load tasks.");
         }
     };
+
+    useEffect(() => {
+    let cancelled = false;
+
+    API.get("/auth/employees")
+        .then((response) => {
+            if (!cancelled) {
+                setEmployees(response.data);
+            }
+        })
+        .catch((err) => {
+            if (!cancelled) {
+                setError(
+                    err.response?.data?.message ||
+                    "Unable to load employees."
+                );
+            }
+        });
+
+    return () => {
+        cancelled = true;
+    };
+}, []);
 
     useEffect(() => {
     let cancelled = false;
@@ -132,13 +156,20 @@ function AdminDashboard() {
                     required
                 />
 
-                <input
+                <select
                     name="assignedTo"
-                    placeholder="Employee MongoDB ID"
                     value={form.assignedTo}
                     onChange={handleChange}
                     required
-                />
+                >
+                    <option value="">Select Employee</option>
+
+                    {employees.map((employee) => (
+                        <option key={employee._id} value={employee._id}>
+                            {employee.name} ({employee.email})
+                        </option>
+                    ))}
+                </select>
 
                 <label>Priority</label>
                 <select

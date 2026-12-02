@@ -40,6 +40,17 @@ const register = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+const getEmployees = async (req, res) => {
+    try {
+        const employees = await User.find({ role: "employee" })
+            .select("name email");
+
+        res.status(200).json(employees);
+
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
 const login = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -90,4 +101,4 @@ const login = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
-module.exports = { register, login };
+module.exports = { register, login, getEmployees };
